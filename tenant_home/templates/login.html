@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+     <h2>मेरो विद्यालय</h2>
+    <div class="container">
+       
+        <form method="POST" enctype="multipart/form-data">
+             <h2>login here</h2>
+            {% csrf_token %}
+      
+            <div class="input_container">
+              {{form.as_p}}
+      </div>
+            <div class="next">
+        <a href="{% url 'signup' %}">i havenot created</a>
+        </div>
+        <br>  <br>
+            <button type="submit">Enter</button>
+
+        </form>
+    </div>
+</body>
+</html>

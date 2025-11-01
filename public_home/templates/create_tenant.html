@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Tenant</title>
+   <link rel="stylesheet" href="{% static 'css/create_tenant.css' %}">
+</head>
+<body>
+  <h2>मेरो विद्यालय</h2>
+<div class="container">
+   
+
+    <form method="POST" enctype="multipart/form-data">
+         <h2>Create Tenant</h2>
+        {% csrf_token %}
+        <div class="input-container">
+        <label for="name">collage/school Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter collage/school name" required>
+        </div>
+        <div class="input-container">
+        <label for="subdomain">collage/school Subdomain</label>
+        <input type="text" id="subdomain" name="subdomain" placeholder="Enter collage/school subdomain" required>
+       </div>
+        <div class="input-container">
+        <label for="email">collage/school Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter collage/school email" required>
+        </div>
+        <div class="input-container">
+            <label for="password"> password</label>
+            <input type="password" id="password" placeholder="Enter password" name="password" >
+        </div>
+        <div class="next">
+        <a href="{% url 'enter_tenant' %}">i already have created</a>
+        </div>
+        
+        <button type="submit">Create schema</button>
+    </form>
+</div>
+
+</body>
+</html>

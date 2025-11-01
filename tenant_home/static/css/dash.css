@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    
+
+    
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background:white;
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 73px;
+    box-shadow: 2px 7px #e7e7e7;
+    border-top: 1px solid deeppink;
+  }
+  .header h2 {
+    color: deeppink;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0;
+
+  }
+
+  .menu-icon {
+  position: absolute;
+  left: 25px;
+  font-size: 28px;
+  cursor: pointer;
+  color: deeppink;
+  transition: 0.3s;
+}
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -220px; /* hidden initially */
+    width: 220px;
+    height: 100%;
+    background:white;
+    color: #fff;
+    transition: left 0.3s ease;
+    padding-top: 60px; /* below header */
+    z-index: 999;
+    height: 734px;
+    box-shadow: 8px 7px #e7e7e7;
+    border-left: 3px solid deeppink;
+
+    overflow-y: auto; /* vertical scroll */
+    overflow-x: hidden; /* hide horizontal scroll */
+    scrollbar-width: thin;           /* Firefox */
+    scrollbar-color: #555 #2d2d3d;   /* Firefox */
+  }
+  
+  /* Chrome scrollbar styling (optional) */
+  /* Custom scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: deeppink;
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #f8f8f8;
+}
+
+  .sidebar.active { left: 0; }
+
+ /* Sidebar list styling */
+.sidebar ul {
+  list-style: none;
+  padding: 0 15px;
+  margin: 0;
+}
+
+/* Sidebar item style */
+.sidebar ul li {
+  margin: 10px 0;
+  padding: 12px 18px;
+  font-size: 16px;
+  color: #333;
+  background-color: #fff;
+  border: 2px solid deeppink;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Hover effect */
+.sidebar ul li:hover {
+  background-color: deeppink;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(255, 20, 147, 0.3);
+}
+
+/* Optional: active state (when selected) */
+.sidebar ul li.active {
+  background-color: deeppink;
+  color: white;
+  border-color: deeppink;
+}
+
+
+  /* Main Content */
+  .content {
+    
+
+    margin-top: 60px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+  }
+  .content.shifted { margin-left: 220px; }
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+  
+  /* Optional: fade-in animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
